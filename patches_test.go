@@ -9,7 +9,6 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/pkg/errors"
 	extv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
-	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/util/json"
 	"k8s.io/utils/ptr"
@@ -39,14 +38,12 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 			reason: "Should correctly apply a valid FromCompositeFieldPath patch",
 			args: args{
 				p: &v1beta1.ComposedPatch{
-					Type: v1beta1.PatchTypeFromCompositeFieldPath,
-					Patch: v1beta1.Patch{
-						FromFieldPath: new("metadata.labels"),
-						ToFieldPath:   new("metadata.labels"),
-					},
+					Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+					FromFieldPath: new("metadata.labels"),
+					ToFieldPath:   new("metadata.labels"),
 				},
 				from: &composite.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "XR",
 							"metadata": {
@@ -54,21 +51,21 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									"test": "blah"
 								}
 							}
-						}`)},
+						}`),
 				},
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
 								"name": "cd"
 							}
-						}`)},
+						}`),
 				},
 			},
 			want: want{
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
@@ -77,7 +74,7 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									"test": "blah"
 								}
 							}
-						}`)},
+						}`),
 				},
 				err: nil,
 			},
@@ -86,23 +83,21 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 			reason: "When passed a wildcarded path, adds a field to each element of an array",
 			args: args{
 				p: &v1beta1.ComposedPatch{
-					Type: v1beta1.PatchTypeFromCompositeFieldPath,
-					Patch: v1beta1.Patch{
-						FromFieldPath: new("metadata.name"),
-						ToFieldPath:   new("metadata.ownerReferences[*].name"),
-					},
+					Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+					FromFieldPath: new("metadata.name"),
+					ToFieldPath:   new("metadata.ownerReferences[*].name"),
 				},
 				from: &composite.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "XR",
 							"metadata": {
 								"name": "test"
 							}
-						}`)},
+						}`),
 				},
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
@@ -115,12 +110,12 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									}
 								]
 							}
-						}`)},
+						}`),
 				},
 			},
 			want: want{
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
@@ -133,7 +128,7 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									}
 								]
 							}
-						}`)},
+						}`),
 				},
 			},
 		},
@@ -141,23 +136,21 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 			reason: "When passed a wildcarded path, throws an error if ToFieldPath cannot be expanded",
 			args: args{
 				p: &v1beta1.ComposedPatch{
-					Type: v1beta1.PatchTypeFromCompositeFieldPath,
-					Patch: v1beta1.Patch{
-						FromFieldPath: new("metadata.name"),
-						ToFieldPath:   new("metadata.ownerReferences[*].badField"),
-					},
+					Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+					FromFieldPath: new("metadata.name"),
+					ToFieldPath:   new("metadata.ownerReferences[*].badField"),
 				},
 				from: &composite.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "XR",
 							"metadata": {
 								"name": "test"
 							}
-						}`)},
+						}`),
 				},
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
@@ -170,12 +163,12 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									}
 								]
 							}
-						}`)},
+						}`),
 				},
 			},
 			want: want{
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
@@ -188,7 +181,7 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									}
 								]
 							}
-						}`)},
+						}`),
 				},
 				err: errors.Errorf(errFmtExpandingArrayFieldPaths, "metadata.ownerReferences[*].badField"),
 			},
@@ -197,17 +190,15 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 			reason: "When passed a wildcarded path with appendSlice policy, appends the from field slice items to each of the expanded array field, with slice deduplication",
 			args: args{
 				p: &v1beta1.ComposedPatch{
-					Type: v1beta1.PatchTypeFromCompositeFieldPath,
-					Patch: v1beta1.Patch{
-						FromFieldPath: new("spec.parameters.allowedGroups"),
-						ToFieldPath:   new("spec.forProvider.accessRules[*].allowedGroups"),
-						Policy: &v1beta1.PatchPolicy{
-							ToFieldPath: new(v1beta1.ToFieldPathPolicyForceMergeObjectsAppendArrays),
-						},
+					Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+					FromFieldPath: new("spec.parameters.allowedGroups"),
+					ToFieldPath:   new("spec.forProvider.accessRules[*].allowedGroups"),
+					Policy: &v1beta1.PatchPolicy{
+						ToFieldPath: new(v1beta1.ToFieldPathPolicyForceMergeObjectsAppendArrays),
 					},
 				},
 				from: &composite.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "XR",
 							"spec": {
@@ -215,10 +206,10 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									"allowedGroups": [12345678, 7891234]
 								}
 							}
-						}`)},
+						}`),
 				},
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"spec": {
@@ -237,12 +228,12 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									]
 								}
 							}
-						}`)},
+						}`),
 				},
 			},
 			want: want{
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"spec": {
@@ -261,7 +252,7 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									]
 								}
 							}
-						}`)},
+						}`),
 				},
 			},
 		},
@@ -269,13 +260,11 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 			reason: "Should correctly default the ToFieldPath value if not specified.",
 			args: args{
 				p: &v1beta1.ComposedPatch{
-					Type: v1beta1.PatchTypeFromCompositeFieldPath,
-					Patch: v1beta1.Patch{
-						FromFieldPath: new("metadata.labels"),
-					},
+					Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+					FromFieldPath: new("metadata.labels"),
 				},
 				from: &composite.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "XR",
 							"metadata": {
@@ -283,18 +272,18 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									"test": "blah"
 								}
 							}
-						}`)},
+						}`),
 				},
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed"
-						}`)},
+						}`),
 				},
 			},
 			want: want{
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
@@ -302,7 +291,7 @@ func TestApplyFromFieldPathPatch(t *testing.T) {
 									"test": "blah"
 								}
 							}
-						}`)},
+						}`),
 				},
 				err: nil,
 			},
@@ -351,24 +340,22 @@ func TestApplyCombineFromVariablesPatch(t *testing.T) {
 			args: args{
 				p: &v1beta1.ComposedPatch{
 					Type: v1beta1.PatchTypeCombineFromComposite,
-					Patch: v1beta1.Patch{
-						Combine: &v1beta1.Combine{
-							Variables: []v1beta1.CombineVariable{
-								{FromFieldPath: "metadata.labels.source1"},
-								{FromFieldPath: "metadata.labels.source2"},
-								{FromFieldPath: "metadata.labels.source3"},
-							},
-							Strategy: v1beta1.CombineStrategyString,
-							String:   &v1beta1.StringCombine{Format: "%s-%s"},
+					Combine: &v1beta1.Combine{
+						Variables: []v1beta1.CombineVariable{
+							{FromFieldPath: "metadata.labels.source1"},
+							{FromFieldPath: "metadata.labels.source2"},
+							{FromFieldPath: "metadata.labels.source3"},
 						},
-						ToFieldPath: new("metadata.labels.destination"),
+						Strategy: v1beta1.CombineStrategyString,
+						String:   &v1beta1.StringCombine{Format: "%s-%s"},
 					},
+					ToFieldPath: new("metadata.labels.destination"),
 				},
 				from: &composite.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "XR"
-						}`)},
+						}`),
 				},
 			},
 			want: want{
@@ -380,20 +367,18 @@ func TestApplyCombineFromVariablesPatch(t *testing.T) {
 			args: args{
 				p: &v1beta1.ComposedPatch{
 					Type: v1beta1.PatchTypeCombineFromComposite,
-					Patch: v1beta1.Patch{
-						Combine: &v1beta1.Combine{
-							Variables: []v1beta1.CombineVariable{
-								{FromFieldPath: "metadata.labels.source1"},
-								{FromFieldPath: "metadata.labels.source2"},
-							},
-							Strategy: v1beta1.CombineStrategyString,
-							String:   &v1beta1.StringCombine{Format: "%s-%s"},
+					Combine: &v1beta1.Combine{
+						Variables: []v1beta1.CombineVariable{
+							{FromFieldPath: "metadata.labels.source1"},
+							{FromFieldPath: "metadata.labels.source2"},
 						},
-						ToFieldPath: new("metadata.labels.destination"),
+						Strategy: v1beta1.CombineStrategyString,
+						String:   &v1beta1.StringCombine{Format: "%s-%s"},
 					},
+					ToFieldPath: new("metadata.labels.destination"),
 				},
 				from: &composite.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "XR",
 							"metadata": {
@@ -402,10 +387,10 @@ func TestApplyCombineFromVariablesPatch(t *testing.T) {
 									"source2": "bar"
 								}
 							}
-						}`)},
+						}`),
 				},
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
@@ -413,12 +398,12 @@ func TestApplyCombineFromVariablesPatch(t *testing.T) {
 									"test": "blah"
 								}
 							}
-						}`)},
+						}`),
 				},
 			},
 			want: want{
 				to: &composed.Unstructured{
-					Unstructured: unstructured.Unstructured{Object: MustObject(`{
+					Object: MustObject(`{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind": "Composed",
 							"metadata": {
@@ -427,7 +412,7 @@ func TestApplyCombineFromVariablesPatch(t *testing.T) {
 									"test": "blah"
 								}
 							}
-						}`)},
+						}`),
 				},
 				err: nil,
 			},
@@ -491,16 +476,12 @@ func TestComposedTemplates(t *testing.T) {
 					{
 						Patches: []v1beta1.ComposedPatch{
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.name"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.name"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.namespace"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.namespace"),
 							},
 						},
 					},
@@ -511,16 +492,12 @@ func TestComposedTemplates(t *testing.T) {
 					{
 						Patches: []v1beta1.ComposedPatch{
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.name"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.name"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.namespace"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.namespace"),
 							},
 						},
 					},
@@ -553,16 +530,12 @@ func TestComposedTemplates(t *testing.T) {
 						Name: "patch-set-1",
 						Patches: []v1beta1.PatchSetPatch{
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.namespace"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.namespace"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("spec.parameters.test"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("spec.parameters.test"),
 							},
 						},
 					},
@@ -570,25 +543,21 @@ func TestComposedTemplates(t *testing.T) {
 						Name: "patch-set-2",
 						Patches: []v1beta1.PatchSetPatch{
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.annotations.patch-test-1"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.annotations.patch-test-1"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.annotations.patch-test-2"),
-									Transforms: []v1beta1.Transform{{
-										Type: v1beta1.TransformTypeMap,
-										Map: &v1beta1.MapTransform{
-											Pairs: map[string]extv1.JSON{
-												"k-1": asJSON("v-1"),
-												"k-2": asJSON("v-2"),
-											},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.annotations.patch-test-2"),
+								Transforms: []v1beta1.Transform{{
+									Type: v1beta1.TransformTypeMap,
+									Map: &v1beta1.MapTransform{
+										Pairs: map[string]extv1.JSON{
+											"k-1": asJSON("v-1"),
+											"k-2": asJSON("v-2"),
 										},
-									}},
-								},
+									},
+								}},
 							},
 						},
 					},
@@ -601,10 +570,8 @@ func TestComposedTemplates(t *testing.T) {
 								PatchSetName: new("patch-set-2"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.name"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.name"),
 							},
 							{
 								Type:         v1beta1.PatchTypePatchSet,
@@ -628,59 +595,45 @@ func TestComposedTemplates(t *testing.T) {
 					{
 						Patches: []v1beta1.ComposedPatch{
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.annotations.patch-test-1"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.annotations.patch-test-1"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.annotations.patch-test-2"),
-									Transforms: []v1beta1.Transform{{
-										Type: v1beta1.TransformTypeMap,
-										Map: &v1beta1.MapTransform{
-											Pairs: map[string]extv1.JSON{
-												"k-1": asJSON("v-1"),
-												"k-2": asJSON("v-2"),
-											},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.annotations.patch-test-2"),
+								Transforms: []v1beta1.Transform{{
+									Type: v1beta1.TransformTypeMap,
+									Map: &v1beta1.MapTransform{
+										Pairs: map[string]extv1.JSON{
+											"k-1": asJSON("v-1"),
+											"k-2": asJSON("v-2"),
 										},
-									}},
-								},
+									},
+								}},
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.name"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.name"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.namespace"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.namespace"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("spec.parameters.test"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("spec.parameters.test"),
 							},
 						},
 					},
 					{
 						Patches: []v1beta1.ComposedPatch{
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("metadata.namespace"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("metadata.namespace"),
 							},
 							{
-								Type: v1beta1.PatchTypeFromCompositeFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("spec.parameters.test"),
-								},
+								Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+								FromFieldPath: new("spec.parameters.test"),
 							},
 						},
 					},
