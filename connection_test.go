@@ -12,7 +12,6 @@ import (
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/json"
 
 	"github.com/crossplane/function-sdk-go/resource"
@@ -53,15 +52,11 @@ func TestExtractConnectionDetails(t *testing.T) {
 			reason: "Should extract only the selected set of secret keys",
 			args: args{
 				cd: &fake.Composed{
-					ObjectMeta: metav1.ObjectMeta{
-						Name:       "test",
-						Generation: 4,
-					},
-					ConnectionSecretWriterTo: fake.ConnectionSecretWriterTo{
-						Ref: &xpv2.SecretReference{
-							Name:      "cool-secret",
-							Namespace: "cool-namespace",
-						},
+					Name:       "test",
+					Generation: 4,
+					Ref: &xpv2.SecretReference{
+						Name:      "cool-secret",
+						Namespace: "cool-namespace",
 					},
 				},
 				data: managed.ConnectionDetails{
@@ -273,27 +268,23 @@ func TestGetConnectionSecretRef(t *testing.T) {
 				input: &v1beta1.WriteConnectionSecretToRef{
 					Patches: []v1beta1.ConnectionSecretPatch{
 						{
-							Type: v1beta1.PatchTypeFromCompositeFieldPath,
-							Patch: v1beta1.Patch{
-								FromFieldPath: new("metadata.uid"),
-								ToFieldPath:   new("name"),
-								Transforms: []v1beta1.Transform{
-									{
-										Type: v1beta1.TransformTypeString,
-										String: &v1beta1.StringTransform{
-											Type:   v1beta1.StringTransformTypeFormat,
-											Format: new("%s-cool-creds"),
-										},
+							Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+							FromFieldPath: new("metadata.uid"),
+							ToFieldPath:   new("name"),
+							Transforms: []v1beta1.Transform{
+								{
+									Type: v1beta1.TransformTypeString,
+									String: &v1beta1.StringTransform{
+										Type:   v1beta1.StringTransformTypeFormat,
+										Format: new("%s-cool-creds"),
 									},
 								},
 							},
 						},
 						{
-							Type: v1beta1.PatchTypeFromCompositeFieldPath,
-							Patch: v1beta1.Patch{
-								FromFieldPath: new("spec.parameters.env"),
-								ToFieldPath:   new("namespace"),
-							},
+							Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+							FromFieldPath: new("spec.parameters.env"),
+							ToFieldPath:   new("namespace"),
 						},
 					},
 				},
@@ -324,19 +315,17 @@ func TestGetConnectionSecretRef(t *testing.T) {
 					Patches: []v1beta1.ConnectionSecretPatch{
 						{
 							Type: v1beta1.PatchTypeCombineFromComposite,
-							Patch: v1beta1.Patch{
-								Combine: &v1beta1.Combine{
-									Variables: []v1beta1.CombineVariable{
-										{FromFieldPath: "spec.parameters.appName"},
-										{FromFieldPath: "spec.parameters.env"},
-									},
-									Strategy: v1beta1.CombineStrategyString,
-									String: &v1beta1.StringCombine{
-										Format: "%s-%s-cool-creds",
-									},
+							Combine: &v1beta1.Combine{
+								Variables: []v1beta1.CombineVariable{
+									{FromFieldPath: "spec.parameters.appName"},
+									{FromFieldPath: "spec.parameters.env"},
 								},
-								ToFieldPath: new("name"),
+								Strategy: v1beta1.CombineStrategyString,
+								String: &v1beta1.StringCombine{
+									Format: "%s-%s-cool-creds",
+								},
 							},
+							ToFieldPath: new("name"),
 						},
 					},
 				},
@@ -368,11 +357,9 @@ func TestGetConnectionSecretRef(t *testing.T) {
 					Namespace: "base-secret-namespace",
 					Patches: []v1beta1.ConnectionSecretPatch{
 						{
-							Type: v1beta1.PatchTypeFromCompositeFieldPath,
-							Patch: v1beta1.Patch{
-								FromFieldPath: new("spec.targetNamespace"),
-								ToFieldPath:   new("namespace"),
-							},
+							Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+							FromFieldPath: new("spec.targetNamespace"),
+							ToFieldPath:   new("namespace"),
 						},
 					},
 				},

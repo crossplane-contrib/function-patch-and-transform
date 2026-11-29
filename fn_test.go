@@ -158,23 +158,21 @@ func TestRunFunction(t *testing.T) {
 								Base: &runtime.RawExtension{Raw: []byte(`{"apiVersion":"example.org/v1","kind":"CD"}`)},
 								Patches: []v1beta1.ComposedPatch{
 									{
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.widgets"),
-											ToFieldPath:   new("spec.watchers"),
-											Transforms: []v1beta1.Transform{
-												{
-													Type: v1beta1.TransformTypeConvert,
-													Convert: &v1beta1.ConvertTransform{
-														ToType: v1beta1.TransformIOTypeInt64,
-													},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.widgets"),
+										ToFieldPath:   new("spec.watchers"),
+										Transforms: []v1beta1.Transform{
+											{
+												Type: v1beta1.TransformTypeConvert,
+												Convert: &v1beta1.ConvertTransform{
+													ToType: v1beta1.TransformIOTypeInt64,
 												},
-												{
-													Type: v1beta1.TransformTypeMath,
-													Math: &v1beta1.MathTransform{
-														Type:     v1beta1.MathTransformTypeMultiply,
-														Multiply: ptr.To[int64](3),
-													},
+											},
+											{
+												Type: v1beta1.TransformTypeMath,
+												Math: &v1beta1.MathTransform{
+													Type:     v1beta1.MathTransformTypeMultiply,
+													Multiply: ptr.To[int64](3),
 												},
 											},
 										},
@@ -225,23 +223,21 @@ func TestRunFunction(t *testing.T) {
 								Name: "cool-resource",
 								Patches: []v1beta1.ComposedPatch{
 									{
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.widgets"),
-											ToFieldPath:   new("spec.watchers"),
-											Transforms: []v1beta1.Transform{
-												{
-													Type: v1beta1.TransformTypeConvert,
-													Convert: &v1beta1.ConvertTransform{
-														ToType: v1beta1.TransformIOTypeInt64,
-													},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.widgets"),
+										ToFieldPath:   new("spec.watchers"),
+										Transforms: []v1beta1.Transform{
+											{
+												Type: v1beta1.TransformTypeConvert,
+												Convert: &v1beta1.ConvertTransform{
+													ToType: v1beta1.TransformIOTypeInt64,
 												},
-												{
-													Type: v1beta1.TransformTypeMath,
-													Math: &v1beta1.MathTransform{
-														Type:     v1beta1.MathTransformTypeMultiply,
-														Multiply: ptr.To[int64](3),
-													},
+											},
+											{
+												Type: v1beta1.TransformTypeMath,
+												Math: &v1beta1.MathTransform{
+													Type:     v1beta1.MathTransformTypeMultiply,
+													Multiply: ptr.To[int64](3),
 												},
 											},
 										},
@@ -297,11 +293,9 @@ func TestRunFunction(t *testing.T) {
 								Name: "cool-resource",
 								Patches: []v1beta1.ComposedPatch{
 									{
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.widgets"),
-											ToFieldPath:   new("spec.watchers"),
-										},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.widgets"),
+										ToFieldPath:   new("spec.watchers"),
 									},
 								},
 							},
@@ -395,19 +389,15 @@ func TestRunFunction(t *testing.T) {
 								Patches: []v1beta1.ComposedPatch{
 									{
 										// This patch should work.
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.widgets"),
-											ToFieldPath:   new("spec.watchers"),
-										},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.widgets"),
+										ToFieldPath:   new("spec.watchers"),
 									},
 									{
 										// This patch should be skipped, because
 										// the path is not found
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.doesNotExist"),
-										},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.doesNotExist"),
 									},
 								},
 							},
@@ -452,12 +442,10 @@ func TestRunFunction(t *testing.T) {
 									{
 										// This patch will fail because the path
 										// is not found.
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.doesNotExist"),
-											Policy: &v1beta1.PatchPolicy{
-												FromFieldPath: ptr.To[v1beta1.FromFieldPathPolicy](v1beta1.FromFieldPathPolicyRequired),
-											},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.doesNotExist"),
+										Policy: &v1beta1.PatchPolicy{
+											FromFieldPath: ptr.To[v1beta1.FromFieldPathPolicy](v1beta1.FromFieldPathPolicyRequired),
 										},
 									},
 								},
@@ -468,32 +456,26 @@ func TestRunFunction(t *testing.T) {
 								Patches: []v1beta1.ComposedPatch{
 									{
 										// This patch should work.
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.widgets"),
-											ToFieldPath:   new("spec.watchers"),
-										},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.widgets"),
+										ToFieldPath:   new("spec.watchers"),
 									},
 									{
 										// This patch should work too and properly handle mergeOptions.
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.sourceObject"),
-											ToFieldPath:   new("spec.targetObject"),
-											Policy: &v1beta1.PatchPolicy{
-												ToFieldPath: new(v1beta1.ToFieldPathPolicyMergeObjects),
-											},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.sourceObject"),
+										ToFieldPath:   new("spec.targetObject"),
+										Policy: &v1beta1.PatchPolicy{
+											ToFieldPath: new(v1beta1.ToFieldPathPolicyMergeObjects),
 										},
 									},
 									{
 										// This patch will fail because the path
 										// is not found.
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.doesNotExist"),
-											Policy: &v1beta1.PatchPolicy{
-												FromFieldPath: ptr.To[v1beta1.FromFieldPathPolicy](v1beta1.FromFieldPathPolicyRequired),
-											},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.doesNotExist"),
+										Policy: &v1beta1.PatchPolicy{
+											FromFieldPath: ptr.To[v1beta1.FromFieldPathPolicy](v1beta1.FromFieldPathPolicyRequired),
 										},
 									},
 								},
@@ -565,19 +547,15 @@ func TestRunFunction(t *testing.T) {
 								Patches: []v1beta1.ComposedPatch{
 									{
 										// This patch should work.
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.widgets"),
-											ToFieldPath:   new("spec.watchers"),
-										},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.widgets"),
+										ToFieldPath:   new("spec.watchers"),
 									},
 									{
 										// This patch should return an error,
 										// because the path is not an array.
-										Type: v1beta1.PatchTypeFromCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.widgets[0]"),
-										},
+										Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+										FromFieldPath: new("spec.widgets[0]"),
 									},
 								},
 							},
@@ -807,23 +785,21 @@ func TestRunFunction(t *testing.T) {
 								Base: &runtime.RawExtension{Raw: []byte(`{"apiVersion":"example.org/v1","kind":"CD"}`)},
 								Patches: []v1beta1.ComposedPatch{
 									{
-										Type: v1beta1.PatchTypeToCompositeFieldPath,
-										Patch: v1beta1.Patch{
-											FromFieldPath: new("spec.widgets"),
-											ToFieldPath:   new("spec.watchers"),
-											Transforms: []v1beta1.Transform{
-												{
-													Type: v1beta1.TransformTypeConvert,
-													Convert: &v1beta1.ConvertTransform{
-														ToType: v1beta1.TransformIOTypeInt64,
-													},
+										Type:          v1beta1.PatchTypeToCompositeFieldPath,
+										FromFieldPath: new("spec.widgets"),
+										ToFieldPath:   new("spec.watchers"),
+										Transforms: []v1beta1.Transform{
+											{
+												Type: v1beta1.TransformTypeConvert,
+												Convert: &v1beta1.ConvertTransform{
+													ToType: v1beta1.TransformIOTypeInt64,
 												},
-												{
-													Type: v1beta1.TransformTypeMath,
-													Math: &v1beta1.MathTransform{
-														Type:     v1beta1.MathTransformTypeMultiply,
-														Multiply: ptr.To[int64](3),
-													},
+											},
+											{
+												Type: v1beta1.TransformTypeMath,
+												Math: &v1beta1.MathTransform{
+													Type:     v1beta1.MathTransformTypeMultiply,
+													Multiply: ptr.To[int64](3),
 												},
 											},
 										},
@@ -880,23 +856,21 @@ func TestRunFunction(t *testing.T) {
 						Environment: &v1beta1.Environment{
 							Patches: []v1beta1.EnvironmentPatch{
 								{
-									Type: v1beta1.PatchTypeToCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("widgets"),
-										ToFieldPath:   new("spec.watchers"),
-										Transforms: []v1beta1.Transform{
-											{
-												Type: v1beta1.TransformTypeConvert,
-												Convert: &v1beta1.ConvertTransform{
-													ToType: v1beta1.TransformIOTypeInt64,
-												},
+									Type:          v1beta1.PatchTypeToCompositeFieldPath,
+									FromFieldPath: new("widgets"),
+									ToFieldPath:   new("spec.watchers"),
+									Transforms: []v1beta1.Transform{
+										{
+											Type: v1beta1.TransformTypeConvert,
+											Convert: &v1beta1.ConvertTransform{
+												ToType: v1beta1.TransformIOTypeInt64,
 											},
-											{
-												Type: v1beta1.TransformTypeMath,
-												Math: &v1beta1.MathTransform{
-													Type:     v1beta1.MathTransformTypeMultiply,
-													Multiply: ptr.To[int64](3),
-												},
+										},
+										{
+											Type: v1beta1.TransformTypeMath,
+											Math: &v1beta1.MathTransform{
+												Type:     v1beta1.MathTransformTypeMultiply,
+												Multiply: ptr.To[int64](3),
 											},
 										},
 									},
@@ -949,23 +923,21 @@ func TestRunFunction(t *testing.T) {
 						Environment: &v1beta1.Environment{
 							Patches: []v1beta1.EnvironmentPatch{
 								{
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.watchers"),
-										ToFieldPath:   new("widgets"),
-										Transforms: []v1beta1.Transform{
-											{
-												Type: v1beta1.TransformTypeMath,
-												Math: &v1beta1.MathTransform{
-													Type:     v1beta1.MathTransformTypeMultiply,
-													Multiply: ptr.To[int64](3),
-												},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.watchers"),
+									ToFieldPath:   new("widgets"),
+									Transforms: []v1beta1.Transform{
+										{
+											Type: v1beta1.TransformTypeMath,
+											Math: &v1beta1.MathTransform{
+												Type:     v1beta1.MathTransformTypeMultiply,
+												Multiply: ptr.To[int64](3),
 											},
-											{
-												Type: v1beta1.TransformTypeConvert,
-												Convert: &v1beta1.ConvertTransform{
-													ToType: v1beta1.TransformIOTypeString,
-												},
+										},
+										{
+											Type: v1beta1.TransformTypeConvert,
+											Convert: &v1beta1.ConvertTransform{
+												ToType: v1beta1.TransformIOTypeString,
 											},
 										},
 									},
@@ -1015,23 +987,21 @@ func TestRunFunction(t *testing.T) {
 						Environment: &v1beta1.Environment{
 							Patches: []v1beta1.EnvironmentPatch{
 								{
-									Type: v1beta1.PatchTypeFromEnvironmentFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("widgets"),
-										ToFieldPath:   new("spec.watchers"),
-										Transforms: []v1beta1.Transform{
-											{
-												Type: v1beta1.TransformTypeConvert,
-												Convert: &v1beta1.ConvertTransform{
-													ToType: v1beta1.TransformIOTypeInt64,
-												},
+									Type:          v1beta1.PatchTypeFromEnvironmentFieldPath,
+									FromFieldPath: new("widgets"),
+									ToFieldPath:   new("spec.watchers"),
+									Transforms: []v1beta1.Transform{
+										{
+											Type: v1beta1.TransformTypeConvert,
+											Convert: &v1beta1.ConvertTransform{
+												ToType: v1beta1.TransformIOTypeInt64,
 											},
-											{
-												Type: v1beta1.TransformTypeMath,
-												Math: &v1beta1.MathTransform{
-													Type:     v1beta1.MathTransformTypeMultiply,
-													Multiply: ptr.To[int64](3),
-												},
+										},
+										{
+											Type: v1beta1.TransformTypeMath,
+											Math: &v1beta1.MathTransform{
+												Type:     v1beta1.MathTransformTypeMultiply,
+												Multiply: ptr.To[int64](3),
 											},
 										},
 									},
@@ -1084,23 +1054,21 @@ func TestRunFunction(t *testing.T) {
 						Environment: &v1beta1.Environment{
 							Patches: []v1beta1.EnvironmentPatch{
 								{
-									Type: v1beta1.PatchTypeToEnvironmentFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.watchers"),
-										ToFieldPath:   new("widgets"),
-										Transforms: []v1beta1.Transform{
-											{
-												Type: v1beta1.TransformTypeMath,
-												Math: &v1beta1.MathTransform{
-													Type:     v1beta1.MathTransformTypeMultiply,
-													Multiply: ptr.To[int64](3),
-												},
+									Type:          v1beta1.PatchTypeToEnvironmentFieldPath,
+									FromFieldPath: new("spec.watchers"),
+									ToFieldPath:   new("widgets"),
+									Transforms: []v1beta1.Transform{
+										{
+											Type: v1beta1.TransformTypeMath,
+											Math: &v1beta1.MathTransform{
+												Type:     v1beta1.MathTransformTypeMultiply,
+												Multiply: ptr.To[int64](3),
 											},
-											{
-												Type: v1beta1.TransformTypeConvert,
-												Convert: &v1beta1.ConvertTransform{
-													ToType: v1beta1.TransformIOTypeString,
-												},
+										},
+										{
+											Type: v1beta1.TransformTypeConvert,
+											Convert: &v1beta1.ConvertTransform{
+												ToType: v1beta1.TransformIOTypeString,
 											},
 										},
 									},
@@ -1150,23 +1118,21 @@ func TestRunFunction(t *testing.T) {
 						Environment: &v1beta1.Environment{
 							Patches: []v1beta1.EnvironmentPatch{
 								{
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.watchers"),
-										ToFieldPath:   new("widgets"),
-										Transforms: []v1beta1.Transform{
-											{
-												Type: v1beta1.TransformTypeMath,
-												Math: &v1beta1.MathTransform{
-													Type:     v1beta1.MathTransformTypeMultiply,
-													Multiply: ptr.To[int64](3),
-												},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.watchers"),
+									ToFieldPath:   new("widgets"),
+									Transforms: []v1beta1.Transform{
+										{
+											Type: v1beta1.TransformTypeMath,
+											Math: &v1beta1.MathTransform{
+												Type:     v1beta1.MathTransformTypeMultiply,
+												Multiply: ptr.To[int64](3),
 											},
-											{
-												Type: v1beta1.TransformTypeConvert,
-												Convert: &v1beta1.ConvertTransform{
-													ToType: v1beta1.TransformIOTypeString,
-												},
+										},
+										{
+											Type: v1beta1.TransformTypeConvert,
+											Convert: &v1beta1.ConvertTransform{
+												ToType: v1beta1.TransformIOTypeString,
 											},
 										},
 									},
@@ -1174,20 +1140,16 @@ func TestRunFunction(t *testing.T) {
 								{
 									// This patch should be skipped, because
 									// the path is not found
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.doesNotExist"),
-									},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.doesNotExist"),
 								},
 								{
 									// This patch should be skipped, because
 									// the path is not found
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.doesNotExist"),
-										Policy: &v1beta1.PatchPolicy{
-											FromFieldPath: new(v1beta1.FromFieldPathPolicyOptional),
-										},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.doesNotExist"),
+									Policy: &v1beta1.PatchPolicy{
+										FromFieldPath: new(v1beta1.FromFieldPathPolicyOptional),
 									},
 								},
 							},
@@ -1236,23 +1198,21 @@ func TestRunFunction(t *testing.T) {
 						Environment: &v1beta1.Environment{
 							Patches: []v1beta1.EnvironmentPatch{
 								{
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.watchers"),
-										ToFieldPath:   new("widgets"),
-										Transforms: []v1beta1.Transform{
-											{
-												Type: v1beta1.TransformTypeMath,
-												Math: &v1beta1.MathTransform{
-													Type:     v1beta1.MathTransformTypeMultiply,
-													Multiply: ptr.To[int64](3),
-												},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.watchers"),
+									ToFieldPath:   new("widgets"),
+									Transforms: []v1beta1.Transform{
+										{
+											Type: v1beta1.TransformTypeMath,
+											Math: &v1beta1.MathTransform{
+												Type:     v1beta1.MathTransformTypeMultiply,
+												Multiply: ptr.To[int64](3),
 											},
-											{
-												Type: v1beta1.TransformTypeConvert,
-												Convert: &v1beta1.ConvertTransform{
-													ToType: v1beta1.TransformIOTypeString,
-												},
+										},
+										{
+											Type: v1beta1.TransformTypeConvert,
+											Convert: &v1beta1.ConvertTransform{
+												ToType: v1beta1.TransformIOTypeString,
 											},
 										},
 									},
@@ -1260,12 +1220,10 @@ func TestRunFunction(t *testing.T) {
 								{
 									// This patch should be skipped, because
 									// the path is not found
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.doesNotExist"),
-										Policy: &v1beta1.PatchPolicy{
-											FromFieldPath: new(v1beta1.FromFieldPathPolicyRequired),
-										},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.doesNotExist"),
+									Policy: &v1beta1.PatchPolicy{
+										FromFieldPath: new(v1beta1.FromFieldPathPolicyRequired),
 									},
 								},
 							},
@@ -1303,23 +1261,21 @@ func TestRunFunction(t *testing.T) {
 							Name: "cool-resource",
 							Base: &runtime.RawExtension{Raw: []byte(`{"apiVersion":"example.org/v1","kind":"CD"}`)},
 							Patches: []v1beta1.ComposedPatch{{
-								Type: v1beta1.PatchTypeFromEnvironmentFieldPath,
-								Patch: v1beta1.Patch{
-									FromFieldPath: new("widgets"),
-									ToFieldPath:   new("spec.watchers"),
-									Transforms: []v1beta1.Transform{{
-										Type: v1beta1.TransformTypeConvert,
-										Convert: &v1beta1.ConvertTransform{
-											ToType: v1beta1.TransformIOTypeInt64,
-										},
-									}, {
-										Type: v1beta1.TransformTypeMath,
-										Math: &v1beta1.MathTransform{
-											Type:     v1beta1.MathTransformTypeMultiply,
-											Multiply: ptr.To[int64](3),
-										},
-									}},
-								},
+								Type:          v1beta1.PatchTypeFromEnvironmentFieldPath,
+								FromFieldPath: new("widgets"),
+								ToFieldPath:   new("spec.watchers"),
+								Transforms: []v1beta1.Transform{{
+									Type: v1beta1.TransformTypeConvert,
+									Convert: &v1beta1.ConvertTransform{
+										ToType: v1beta1.TransformIOTypeInt64,
+									},
+								}, {
+									Type: v1beta1.TransformTypeMath,
+									Math: &v1beta1.MathTransform{
+										Type:     v1beta1.MathTransformTypeMultiply,
+										Multiply: ptr.To[int64](3),
+									},
+								}},
 							}},
 						}},
 					}),
@@ -1365,30 +1321,26 @@ func TestRunFunction(t *testing.T) {
 							Base: &runtime.RawExtension{Raw: []byte(`{"apiVersion":"example.org/v1","kind":"CD"}`)},
 							Patches: []v1beta1.ComposedPatch{
 								{
-									Type: v1beta1.PatchTypeFromEnvironmentFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("widgets"),
-										ToFieldPath:   new("spec.watchers"),
-										Transforms: []v1beta1.Transform{{
-											Type: v1beta1.TransformTypeConvert,
-											Convert: &v1beta1.ConvertTransform{
-												ToType: v1beta1.TransformIOTypeInt64,
-											},
-										}, {
-											Type: v1beta1.TransformTypeMath,
-											Math: &v1beta1.MathTransform{
-												Type:     v1beta1.MathTransformTypeMultiply,
-												Multiply: ptr.To[int64](3),
-											},
-										}},
-									},
+									Type:          v1beta1.PatchTypeFromEnvironmentFieldPath,
+									FromFieldPath: new("widgets"),
+									ToFieldPath:   new("spec.watchers"),
+									Transforms: []v1beta1.Transform{{
+										Type: v1beta1.TransformTypeConvert,
+										Convert: &v1beta1.ConvertTransform{
+											ToType: v1beta1.TransformIOTypeInt64,
+										},
+									}, {
+										Type: v1beta1.TransformTypeMath,
+										Math: &v1beta1.MathTransform{
+											Type:     v1beta1.MathTransformTypeMultiply,
+											Multiply: ptr.To[int64](3),
+										},
+									}},
 								},
 								{
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.watchers"),
-										ToFieldPath:   new("spec.watchers"),
-									},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.watchers"),
+									ToFieldPath:   new("spec.watchers"),
 								},
 							},
 						}},
@@ -1434,30 +1386,26 @@ func TestRunFunction(t *testing.T) {
 							Base: &runtime.RawExtension{Raw: []byte(`{"apiVersion":"example.org/v1","kind":"CD"}`)},
 							Patches: []v1beta1.ComposedPatch{
 								{
-									Type: v1beta1.PatchTypeFromEnvironmentFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("widgets"),
-										ToFieldPath:   new("spec.watchers"),
-										Transforms: []v1beta1.Transform{{
-											Type: v1beta1.TransformTypeConvert,
-											Convert: &v1beta1.ConvertTransform{
-												ToType: v1beta1.TransformIOTypeInt64,
-											},
-										}, {
-											Type: v1beta1.TransformTypeMath,
-											Math: &v1beta1.MathTransform{
-												Type:     v1beta1.MathTransformTypeMultiply,
-												Multiply: ptr.To[int64](3),
-											},
-										}},
-									},
+									Type:          v1beta1.PatchTypeFromEnvironmentFieldPath,
+									FromFieldPath: new("widgets"),
+									ToFieldPath:   new("spec.watchers"),
+									Transforms: []v1beta1.Transform{{
+										Type: v1beta1.TransformTypeConvert,
+										Convert: &v1beta1.ConvertTransform{
+											ToType: v1beta1.TransformIOTypeInt64,
+										},
+									}, {
+										Type: v1beta1.TransformTypeMath,
+										Math: &v1beta1.MathTransform{
+											Type:     v1beta1.MathTransformTypeMultiply,
+											Multiply: ptr.To[int64](3),
+										},
+									}},
 								},
 								{
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.watchers"),
-										ToFieldPath:   new("spec.watchers"),
-									},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.watchers"),
+									ToFieldPath:   new("spec.watchers"),
 								},
 							},
 						}},
@@ -1502,11 +1450,9 @@ func TestRunFunction(t *testing.T) {
 						Environment: &v1beta1.Environment{
 							Patches: []v1beta1.EnvironmentPatch{
 								{
-									Type: v1beta1.PatchTypeFromCompositeFieldPath,
-									Patch: v1beta1.Patch{
-										FromFieldPath: new("spec.widgets"),
-										ToFieldPath:   new("envKey"),
-									},
+									Type:          v1beta1.PatchTypeFromCompositeFieldPath,
+									FromFieldPath: new("spec.widgets"),
+									ToFieldPath:   new("envKey"),
 								},
 							},
 						},
