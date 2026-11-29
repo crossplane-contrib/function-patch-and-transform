@@ -4,11 +4,11 @@ kind: Function
 metadata:
   name: function-patch-and-transform
 spec:
-  package: xpkg.upbound.io/crossplane-contrib/function-patch-and-transform:v0.11.0
+  package: xpkg.upbound.io/crossplane-contrib/function-patch-and-transform:v0.11.3
 ---
 apiVersion: pkg.crossplane.io/v1
 kind: Function
 metadata:
   name: function-go-templating
 spec:
-  package: xpkg.upbound.io/crossplane-contrib/function-go-templating:v0.13.0
+  package: xpkg.upbound.io/crossplane-contrib/function-go-templating:v0.13.3
